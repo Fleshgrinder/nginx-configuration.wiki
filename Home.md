@@ -1,1 +1,1 @@
-Welcome to the nginx-configuration wiki!
+The **nginx configuration** wiki contains various things that I mainly document for myself to ensure that I do not forget things and/or can look the up later. I decided to put this up here so others might benefit from this information too.
