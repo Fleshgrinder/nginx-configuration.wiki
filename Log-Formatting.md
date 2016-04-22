@@ -39,8 +39,19 @@ The `$_regex` variable contains the regular expression from a location block tha
 #### Rewritten Redirects
 Will be logged in the following format:<sup>[ref](http://lxr.nginx.org/source/src/http/ngx_http_script.c#1101)</sup>
 ```
-$time [$level] $pid#$tid *$cid rewritten redirect: "$_location", client: $remote_addr, server: $server_name, request: "$request", host: "$host"
+$time [$level] $pid#$tid *$cid rewritten redirect: "$uri", client: $remote_addr, server: $server_name, request: "$request", host: "$host"
 ```
 
-The `$_location` variable contains the URI to which the client will be redirected to (same value will be used in the location HTTP header as value).
+#### Rewritten Data
+**Rewritten data** refers to `rewrite` directives that are encountered inline in the configuration files, e.g.:
 
+```
+location ~ ^/hello-world {
+    rewrite ^(/hello-)world(.*) $1foo$2 last;
+}
+```
+
+They will be logged in the following format:<sup>[ref](http://lxr.nginx.org/source/src/http/ngx_http_script.c#1144)/sup>
+```
+$time [$level] $pid#$tid *$cid rewritten data: "$uri", args: "$args", client: $remote_addr, server: $server_name, request: "$request", host: "$host"
+```
