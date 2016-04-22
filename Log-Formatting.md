@@ -43,7 +43,7 @@ $time [$level] $pid#$tid *$cid rewritten redirect: "$uri", client: $remote_addr,
 ```
 
 #### Rewritten Data
-**Rewritten data** refers to `rewrite` directives that are encountered inline in the configuration files, e.g.:
+**Rewritten data** refers to [`rewrite` directives](http://nginx.org/en/docs/http/ngx_http_rewrite_module.html#rewrite) that are encountered inline, e.g.:
 
 ```
 location ~ ^/hello-world {
@@ -55,3 +55,11 @@ They will be logged in the following format:<sup>[ref](http://lxr.nginx.org/sour
 ```
 $time [$level] $pid#$tid *$cid rewritten data: "$uri", args: "$args", client: $remote_addr, server: $server_name, request: "$request", host: "$host"
 ```
+
+### httpd to nginx
+| httpd<sup>[ref](https://httpd.apache.org/docs/current/mod/mod_log_config.html#formats)</sup> | nginx<sup>[ref](http://nginx.org/en/docs/http/ngx_http_core_module.html#variables)</sup> |
+| :-----: | :------------: |
+| `%a`    | `$remote_ip`   |
+| `%{c}a` | _?_            |
+| `%A`    | `$server_addr` |
+| `%B`    | `` |
