@@ -4,14 +4,14 @@ This page contains information on [nginx](http://nginx.org/)’s log formatting 
 The [**error log**](http://nginx.org/en/docs/ngx_core_module.html#error_log) of nginx is built-in and its format cannot be customized int the user’s configuration. This differs from httpd where users are able to customize the format via the [`ErrorLogFormat` directive](https://httpd.apache.org/docs/current/de/mod/core.html#errorlogformat). The reason for this is not documented, however, all log entries have a few things in common:
 
 ```
-YYYY/MM/DD HH:MM:SS [LEVEL] PID#TID: *CID MESSAGE
+$time [$level] $pid#$tid: *$cid $formatted_message
 ```
 
-Each log entry starts with a date and time followed by one of the [error log severity levels](http://nginx.org/en/docs/ngx_core_module.html#error_log) in square brackets which follow the [_syslog_ standard](https://en.wikipedia.org/wiki/Syslog#Severity_level) ([RFC 5424](https://tools.ietf.org/html/rfc5424)). The lowest level (`debug`) is only available if nginx was built with the `--debug` option enabled. More information is available at the [debugging log documentation page](http://nginx.org/en/docs/debugging_log.html).
+Each log entry starts with a date and time (`$time`) in the format `Y/m/d h:m:s` followed by one of the [error log severity levels](http://nginx.org/en/docs/ngx_core_module.html#error_log) (`$level`) in square brackets which follow the [_syslog_ standard](https://en.wikipedia.org/wiki/Syslog#Severity_level) ([RFC 5424](https://tools.ietf.org/html/rfc5424)). The lowest level (_debug_) is only available if nginx was built with the `--debug` option enabled. More information is available at the [debugging log documentation page](http://nginx.org/en/docs/debugging_log.html).
 
-The `PID` is the process identifier and the `TID` the thread identifier of the instance that logged the message. It is followed by the `*CID` which is the [global connection counter](https://github.com/nginx/nginx/blob/master/src/event/ngx_event.c#L47-L48) value.
+The `$pid` is the process identifier and the `$tid` the thread identifier of the instance that logged the message. It is followed by the `$cid` which is the [global connection counter](https://github.com/nginx/nginx/blob/master/src/event/ngx_event.c#L47-L48) value.
 
-The `MESSAGE` is free text that the nginx developer enter in the call to [`ngx_log_error`](https://github.com/nginx/nginx/blob/master/src/core/ngx_log.c#L215-L226). These messages are usually not parsed and should be simply logged as is.
+The `$formatted_message` is free text that the nginx developer enter in the call to [`ngx_log_error`](https://github.com/nginx/nginx/blob/master/src/core/ngx_log.c#L215-L226). These messages are usually not parsed and should be simply logged as is.
 
 ## Access Log
 The [**access log**](http://nginx.org/en/docs/http/ngx_http_log_module.html#access_log), in contrast to the error log, can be customized. The very common _combined_ log format is already predefined an built-in and it is the default format for all of nginx’s access log entries.
@@ -23,4 +23,24 @@ $remote_addr - $remote_user [$time_local] "$request" $status $body_bytes_sent "$
 Note that nginx has no support for [IDENT](https://en.wikipedia.org/wiki/Ident_protocol) ([RFC 1413](https://www.ietf.org/rfc/rfc1413.txt)) and always uses `-` directly. IDENT is considered legacy and httpd defaults to [not using it by default](http://httpd.apache.org/docs/current/mod/mod_ident.html) as well.
 
 ## Rewrite Log
-The [**rewrite log**](http://nginx.org/en/docs/http/ngx_http_rewrite_module.html#rewrite_log) is a special log
+The [**rewrite log**](http://nginx.org/en/docs/http/ngx_http_rewrite_module.html#rewrite_log) is a special logger that is available with the [`ngx_http_rewrite_module` module](http://nginx.org/en/docs/http/ngx_http_rewrite_module.html) (or in debug builds with the _debug_ log level active). All rewrites are written to the error log on severity level notice if activated. There is no ability to redirect the log entries to a dedicated file other than setting up a dedicated error log for severity level notice, which of course contains any message of that level afterwards. However, there are [not many of those entries in a default nginx build](http://lxr.nginx.org/search?_filestring=&_string=ngx_log_error\%28NGX_LOG_NOTICE&_casesensitive=1).
+
+### Format
+Logging of these entries happens in [`ngx_http_script.c`](https://github.com/nginx/nginx/blob/master/src/http/ngx_http_script.c) one can look up all possible log entries there and easily create a filter for them. All variables contain what was previously explained or match one of the embedded nginx variables. All other variables are prefixed with an underscore and explained.
+
+#### Regular Expression Matches
+Will be logged in the following format:<sup>[ref](http://lxr.nginx.org/source/src/http/ngx_http_script.c#0970)</sup>
+```
+$time [$level] $pid#$tid *$cid "$_regex" matches "$_path", client: $remote_addr, server: $server_name, request: "$request", host: "$host"
+```
+
+The `$_regex` variable contains the regular expression from a location block that actually matched the requested path which is stored in `$_path`. Note that the value of `$_path` might change due to multiple rewrites in succession, the `$cid` can be used to track rewrites for a specific connection.
+
+#### Rewritten Redirects
+Will be logged in the following format:<sup>[ref](http://lxr.nginx.org/source/src/http/ngx_http_script.c#1101)</sup>
+```
+$time [$level] $pid#$tid *$cid rewritten redirect: "$_location", client: $remote_addr, server: $server_name, request: "$request", host: "$host"
+```
+
+The `$_location` variable contains the URI to which the client will be redirected to (same value will be used in the location HTTP header as value).
+
