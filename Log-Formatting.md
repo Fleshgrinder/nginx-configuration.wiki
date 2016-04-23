@@ -1,7 +1,7 @@
 This page contains information on [nginx](http://nginx.org/)’s log formatting as well as some pointers on how to transform [Apache HTTP Server](https://httpd.apache.org/) (httpd) [custom log formats](http://httpd.apache.org/docs/current/mod/mod_log_config.html) to nginx log formats.
 
 ## Error Log
-The [**error log**](http://nginx.org/en/docs/ngx_core_module.html#error_log) of nginx is built-in and its format cannot be customized int the user’s configuration. This differs from httpd where users are able to customize the format via the [`ErrorLogFormat` directive](https://httpd.apache.org/docs/current/de/mod/core.html#errorlogformat). The reason for this is not documented, however, all log entries have a few things in common:
+The [**error log**](http://nginx.org/en/docs/ngx_core_module.html#error_log) of nginx is built-in and its format cannot be customized in the user’s configuration. This differs from httpd where users are able to customize the format via the [`ErrorLogFormat` directive](https://httpd.apache.org/docs/current/de/mod/core.html#errorlogformat). The reason for this is not documented, however, all log entries have a few things in common:
 
 ```
 $time [$level] $pid#$tid: *$cid $formatted_message
