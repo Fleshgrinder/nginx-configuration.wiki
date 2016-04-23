@@ -58,8 +58,51 @@ $time [$level] $pid#$tid *$cid rewritten data: "$uri", args: "$args", client: $r
 
 ### httpd to nginx
 | httpd<sup>[ref](https://httpd.apache.org/docs/current/mod/mod_log_config.html#formats)</sup> | nginx<sup>[ref](http://nginx.org/en/docs/http/ngx_http_core_module.html#variables)</sup> |
-| :-----: | :----: |
-| `%a`    | [`$remote_addr`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_remote_addr)|
+| -: | :- |
+| `%a` | [`$remote_addr`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_remote_addr)|
 | `%{c}a` | _?_ |
-| `%A`    | [`$server_addr`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_server_addr) |
-| `%B`    | `` |
+| `%A` | [`$server_addr`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_server_addr) |
+| `%B` | [`$body_bytes_sent`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_body_bytes_sent) |
+| `%b` | _?_ |
+| `%{VARNAME}C` | _?_ |
+| `%D` | _?_ |
+| `%{VARNAME}e` | _?_ |
+| `%f` | _?_ |
+| `%h` | _?_ |
+| `%H` | _?_ |
+| `%{VARNAME}i` | _?_ |
+| `%k` | _?_ |
+| `%l` | — |
+| `%L` | _?_ |
+| `%m` | _?_ |
+| `%{VARNAME}n` | _?_ |
+| `%{VARNAME}o` | _?_ |
+| `%p` | _?_ |
+| `%{format}p` | _?_ |
+| `%P` | _?_ |
+| `%{format}P` | _?_ |
+| `%q` | _?_ |
+| `%r` | _?_ |
+| `%R` | _?_ |
+| `%s` | _?_ |
+| `%t` | _?_ |
+| `%{format}t` | _?_ |
+| `%T` | _?_ |
+| `%{UNIT}T` | _?_ |
+| `%u` | _?_ |
+| `%U` | _?_ |
+| `%v` | _?_ |
+| `%V` | _?_ |
+| `%X` | _?_ |
+| `%I` | _?_ |
+| `%O` | _?_ |
+| `%S` | _?_ |
+| `%{VARNAME}^ti` | _?_ |
+| `%{VARNAME}^to` | _?_ |
+
+| httpd<sup>[ref](https://httpd.apache.org/docs/current/mod/mod_logio.html)</sup> | nginx |
+| -: | :- |
+| `%I` | _?_ |
+| `%O` | _?_ |
+| `%S` | _?_ |
+| `%^FB` | _?_ |
