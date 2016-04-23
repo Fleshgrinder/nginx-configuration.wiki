@@ -26,15 +26,15 @@ Note that nginx has no support for [IDENT](https://en.wikipedia.org/wiki/Ident_p
 The [**rewrite log**](http://nginx.org/en/docs/http/ngx_http_rewrite_module.html#rewrite_log) is a special logger that is available with the [`ngx_http_rewrite_module` module](http://nginx.org/en/docs/http/ngx_http_rewrite_module.html) (or in debug builds with the _debug_ log level active). All rewrites are written to the error log on severity level notice if activated. There is no ability to redirect the log entries to a dedicated file other than setting up a dedicated error log for severity level notice, which of course contains any message of that level afterwards. However, there are [not many of those entries in a default nginx build](http://lxr.nginx.org/search?_filestring=&_string=ngx_log_error\%28NGX_LOG_NOTICE&_casesensitive=1).
 
 ### Format
-Logging of these entries happens in [`ngx_http_script.c`](https://github.com/nginx/nginx/blob/master/src/http/ngx_http_script.c) one can look up all possible log entries there and easily create a filter for them. All variables contain what was previously explained or match one of the embedded nginx variables. All other variables are prefixed with an underscore and explained.
+Logging of these entries happens in [`ngx_http_script.c`](https://github.com/nginx/nginx/blob/master/src/http/ngx_http_script.c). All possible log entries are described in the next sections. The variables in the examples correspond to the [embedded variables of nginx](http://nginx.org/en/docs/http/ngx_http_core_module.html#variables) or were explained in one of the previous sections of this document. All other variables are prefixed with an underscore and will be explained.
 
 #### Regular Expression Matches
 Will be logged in the following format:<sup>[ref](http://lxr.nginx.org/source/src/http/ngx_http_script.c#0970)</sup>
 ```
-$time [$level] $pid#$tid *$cid "$_regex" matches "$_path", client: $remote_addr, server: $server_name, request: "$request", host: "$host"
+$time [$level] $pid#$tid *$cid "$_regex" matches "$uri", client: $remote_addr, server: $server_name, request: "$request", host: "$host"
 ```
 
-The `$_regex` variable contains the regular expression from a location block that actually matched the requested path which is stored in `$_path`. Note that the value of `$_path` might change due to multiple rewrites in succession, the `$cid` can be used to track rewrites for a specific connection.
+The `$_regex` variable contains the regular expression from a location block that actually matched the requested URI which is stored in `$uri`.
 
 #### Rewritten Redirects
 Will be logged in the following format:<sup>[ref](http://lxr.nginx.org/source/src/http/ngx_http_script.c#1101)</sup>
@@ -58,8 +58,8 @@ $time [$level] $pid#$tid *$cid rewritten data: "$uri", args: "$args", client: $r
 
 ### httpd to nginx
 | httpd<sup>[ref](https://httpd.apache.org/docs/current/mod/mod_log_config.html#formats)</sup> | nginx<sup>[ref](http://nginx.org/en/docs/http/ngx_http_core_module.html#variables)</sup> |
-| :-----: | :------------: |
-| `%a`    | `$remote_ip`   |
-| `%{c}a` | _?_            |
-| `%A`    | `$server_addr` |
+| :-----: | :----: |
+| `%a`    | [`$remote_addr`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_remote_addr)|
+| `%{c}a` | _?_ |
+| `%A`    | [`$server_addr`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_server_addr) |
 | `%B`    | `` |
