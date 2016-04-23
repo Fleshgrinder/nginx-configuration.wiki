@@ -58,7 +58,7 @@ $time [$level] $pid#$tid *$cid rewritten data: "$uri", args: "$args", client: $r
 
 ### httpd to nginx
 | httpd<sup>[ref](https://httpd.apache.org/docs/current/mod/mod_log_config.html#formats)</sup> | nginx<sup>[ref](http://nginx.org/en/docs/http/ngx_http_core_module.html#variables)</sup> |
-| -: | :- |
+| ---: | :--- |
 | `%a` | [`$remote_addr`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_remote_addr)|
 | `%{c}a` | _?_ |
 | `%A` | [`$server_addr`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_server_addr) |
@@ -101,7 +101,7 @@ $time [$level] $pid#$tid *$cid rewritten data: "$uri", args: "$args", client: $r
 | `%{VARNAME}^to` | _?_ |
 
 | httpd<sup>[ref](https://httpd.apache.org/docs/current/mod/mod_logio.html)</sup> | nginx |
-| -: | :- |
+| ---: | :--- |
 | `%I` | _?_ |
 | `%O` | _?_ |
 | `%S` | _?_ |
