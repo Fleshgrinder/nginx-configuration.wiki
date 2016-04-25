@@ -57,52 +57,55 @@ $time [$level] $pid#$tid *$cid rewritten data: "$uri", args: "$args", client: $r
 ```
 
 ### httpd to nginx
-| httpd<sup>[ref](https://httpd.apache.org/docs/current/mod/mod_log_config.html#formats)</sup> | nginx<sup>[ref](http://nginx.org/en/docs/http/ngx_http_core_module.html#variables)</sup> |
-| ---: | :--- |
-| `%a` | [`$remote_addr`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_remote_addr)|
-| `%{c}a` | _?_ |
-| `%A` | [`$server_addr`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_server_addr) |
-| `%B` | [`$body_bytes_sent`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_body_bytes_sent) |
-| `%b` | _?_ |
-| `%{VARNAME}C` | _?_ |
-| `%D` | _?_ |
-| `%{VARNAME}e` | _?_ |
-| `%f` | _?_ |
-| `%h` | _?_ |
-| `%H` | _?_ |
-| `%{VARNAME}i` | _?_ |
-| `%k` | _?_ |
-| `%l` | — |
-| `%L` | _?_ |
-| `%m` | _?_ |
-| `%{VARNAME}n` | _?_ |
-| `%{VARNAME}o` | _?_ |
-| `%p` | _?_ |
-| `%{format}p` | _?_ |
-| `%P` | _?_ |
-| `%{format}P` | _?_ |
-| `%q` | _?_ |
-| `%r` | _?_ |
-| `%R` | _?_ |
-| `%s` | _?_ |
-| `%t` | _?_ |
-| `%{format}t` | _?_ |
-| `%T` | _?_ |
-| `%{UNIT}T` | _?_ |
-| `%u` | _?_ |
-| `%U` | _?_ |
-| `%v` | _?_ |
-| `%V` | _?_ |
-| `%X` | _?_ |
-| `%I` | _?_ |
-| `%O` | _?_ |
-| `%S` | _?_ |
-| `%{VARNAME}^ti` | _?_ |
-| `%{VARNAME}^to` | _?_ |
+| httpd<sup>[ref](https://httpd.apache.org/docs/current/mod/mod_log_config.html#formats)</sup> | nginx<sup>[ref](http://nginx.org/en/docs/http/ngx_http_core_module.html#variables)</sup> | Comment |
+| ---: | :--- | :--- |
+| `%a` | [`$remote_addr`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_remote_addr) | |
+| `%{c}a` | _?_ | |
+| `%A` | [`$server_addr`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_server_addr) | |
+| `%B` | [`$body_bytes_sent`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_body_bytes_sent) | |
+| `%b` | — | Not available. |
+| `%{VARNAME}C` | _?_ | |
+| `%D` | [`$request_time`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_request_time) | |
+| `%{VARNAME}e` | — | Environment variables are not accessible via default nginx. |
+| `%f` | _?_ | |
+| `%h` | [`$remote_addr`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_remote_addr) | Best available equivalent. |
+| `%H` | _?_ | |
+| `%{VARNAME}i` | [`$http_*`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_http_) | |
+| `%k` | _?_ | |
+| `%l` | — | Not available. |
+| `%L` | _?_ | |
+| `%m` | _?_ | |
+| `%{VARNAME}n` | — | Directly available under the variable’s name, e.g. `set $name 'value';` is available as `$name`. |
+| `%{VARNAME}o` | _?_ | |
+| `%p` | _?_ | |
+| `%{format}p` | _?_ | |
+| `%P` | _?_ | |
+| `%{format}P` | _?_ | |
+| `%q` | _?_ | |
+| `%r` | [`$request`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_request) | |
+| `%R` | _?_ | |
+| `%s` | [`$status`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_status) | |
+| `%>s` | [`$status`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_status) | |
+| `%t` | [`$time_local`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_time_local) | |
+| `%{format}t` | _?_ | |
+| `%{msec}t` | [`$msec`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_msec) | |
+| `%T` | _?_ | |
+| `%{UNIT}T` | _?_ | |
+| `%u` | [`$remote_user`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_remote_user) | |
+| `%U` | _?_ | |
+| `%v` | [`$server_name`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_server_name) | |
+| `%V` | [`$server_name`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_server_name) | |
+| `%X` | _?_ | |
+| `%{VARNAME}^ti` | _?_ | |
+| `%{VARNAME}^to` | _?_ | |
 
-| httpd<sup>[ref](https://httpd.apache.org/docs/current/mod/mod_logio.html)</sup> | nginx |
-| ---: | :--- |
-| `%I` | _?_ |
-| `%O` | _?_ |
-| `%S` | _?_ |
-| `%^FB` | _?_ |
+| httpd<sup>[ref](https://httpd.apache.org/docs/current/mod/mod_logio.html)</sup> | nginx | Comment |
+| ---: | :--- | :--- |
+| `%I` | [`$request_length`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_request_length) | |
+| `%O` | [`$bytes_sent`](http://nginx.org/en/docs/http/ngx_http_core_module.html#var_bytes_sent) | |
+| `%S` | _?_ | |
+| `%^FB` | _?_ | |
+
+There are other special variables that are only available together with certain modules:
+
+- [`$realip_remote_addr`](http://nginx.org/en/docs/http/ngx_http_realip_module.html#var_realip_remote_addr)
